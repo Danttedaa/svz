@@ -69,8 +69,10 @@ A private repository does not by itself establish distribution rights.
 
 ## Handoff
 
-Implemented: input_audit.py and synthetic unittest fixtures. Tests must be
-executed before calling them green. Blocked: actual SvZ2 input, exact source
-revision and runtime build/phone evidence. Next action: qualify candidate A
-and run the synthetic tests. Never call M0 complete merely because the audit
-tool exists.
+Implemented: input_audit.py and synthetic unittest fixtures. Local Python
+unittest run: 8/8 passed. Both local source files were verified byte-for-byte
+against their GitHub blob IDs (88f65f030e05d78b605e007bf3f93cd11af39506 and
+f917606e672112a27605ef93665ee2d3dc801979). This was not a hosted CI run.
+Blocked: actual SvZ2 input, exact source revision and runtime build/phone
+evidence. Next action: qualify candidate A. Never call M0 complete merely
+because the audit tool exists.

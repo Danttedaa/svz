@@ -1,0 +1,17 @@
+name: SvZ2 source-only checks
+on:
+  push:
+    branches: ["svz2/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: APK inventory fixtures
+        run: python3 -m unittest discover -s svz2/tests -v
+      - name: Unity project preflight fixtures
+        run: python3 -m unittest discover -s svz2/tools -p test_unity_preflight.py -v
